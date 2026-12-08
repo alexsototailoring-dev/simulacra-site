@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Simulacra Twin v0.6.1 — 3D Warehouse Simulation &amp; Benchmark Lab | Simulacra Labs</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060912'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%2338bdf8' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23818cf8'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #060912;
+      --panel: rgba(10, 15, 28, 0.88);
+      --panel-solid: #0b1120;
+      --panel-border: rgba(255, 255, 255, 0.11);
+      --text: #f3f6fc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-purple: #a855f7;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top navigation bar matching simulacralabs.ai */
+    .twin-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(6, 9, 18, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--panel-border);
+      z-index: 60;
+    }
+
+    .twin-nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .twin-nav-logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .twin-nav-logo img {
+      height: 28px;
+      width: auto;
+      display: block;
+    }
+
+    .version-pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Mode Switcher: Live 3D Twin | Benchmark Lab */
+    .mode-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .mode-btn:hover {
+      color: #ffffff;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.28));
+      color: #ffffff;
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.55);
+    }
+
+    .twin-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .twin-nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .twin-nav-links a:hover,
+    .twin-nav-links a.active {
+      color: #ffffff;
+    }
+
+    .twin-nav-links a.active {
+      position: relative;
+    }
+
+    .twin-nav-links a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-purple));
+      border-radius: 2px;
+    }
+
+    /* Full-bleed 3D Canvas Container */
+    #viewport {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.08), #060912 70%);
+      overflow: hidden;
+    }
+
+    #viewport canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+
+    /* Floating 3D zone labels */
+    #labels-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .zone-label {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+      background: rgba(6, 9, 18, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.2s ease;
+    }
+
+    .zone-label.inbound { border-color: rgba(56, 189, 248, 0.55); color: #7dd3fc; }
+    .zone-label.outbound { border-color: rgba(34, 197, 94, 0.55); color: #86efac; }
+    .zone-label.packing { border-color: rgba(245, 158, 11, 0.55); color: #fcd34d; }
+    .zone-label.charging { border-color: rgba(168, 85, 247, 0.55); color: #d8b4fe; }
+    .zone-label.racks { border-color: rgba(148, 163, 184, 0.4); color: #cbd5e1; }
+
+    /* Shared glass HUD card */
+    .hud-panel {
+      position: fixed;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--panel-border);
+      border-radius: 15px;
+      padding: 12px 14px;
+      z-index: 25;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .controls-panel {
+      top: 70px;
+      left: 16px;
+      width: 256px;
+      max-height: calc(100dvh - 86px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+
+    .right-stack {
+      position: fixed;
+      top: 70px;
+      right: 16px;
+      width: 256px;
+      max-height: calc(100dvh - 86px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 25;
+      pointer-events: none;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+
+    .right-stack .hud-panel {
+      position: static;
+      width: 100%;
+      pointer-events: auto;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .panel-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #f8fafc;
+    }
+
+    .panel-close-btn {
+      display: none;
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .status-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .status-dot.paused { color: var(--amber); }
+    .status-dot.paused::before { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+    .status-dot.alert { color: var(--red); }
+    .status-dot.alert::before { background: var(--red); box-shadow: 0 0 8px var(--red); }
+
+    .control-group { margin-bottom: 12px; }
+    .control-group:last-child { margin-bottom: 0; }
+    .control-section-divider {
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      padding-top: 11px;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .btn-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+    .hud-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 7px 9px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+      width: 100%;
+    }
+
+    .hud-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .hud-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .hud-btn.primary { background: #ffffff; color: #060912; border-color: #ffffff; }
+    .hud-btn.primary:hover:not(:disabled) { background: #e2e8f0; }
+
+    .hud-btn.accent-grad {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.24));
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #ffffff;
+    }
+    .hud-btn.accent-grad:hover:not(:disabled) {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.34), rgba(168, 85, 247, 0.36));
+    }
+
+    .hud-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #ffffff;
+    }
+
+    .hud-btn.warn { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.45); color: #fde68a; }
+    .hud-btn.warn:hover:not(:disabled) { background: rgba(245, 158, 11, 0.24); }
+    .hud-btn.danger { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.48); color: #fecaca; }
+    .hud-btn.danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.26); }
+    .hud-btn.recover { background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.5); color: #bbf7d0; }
+    .hud-btn.recover:hover:not(:disabled) { background: rgba(34, 197, 94, 0.26); }
+
+    .toggle-list { display: flex; flex-direction: column; gap: 7px; }
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #cbd5e1;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-item input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+
+    /* Telemetry metric grid */
+    .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .metric-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 9px;
+      padding: 6px 9px;
+    }
+    .metric-name {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .metric-val { font-size: 15px; font-weight: 700; color: #ffffff; font-variant-numeric: tabular-nums; }
+    .metric-val.green { color: #4ade80; }
+    .metric-val.amber { color: #fbbf24; }
+    .metric-val.cyan { color: #38bdf8; }
+    .metric-val.purple { color: #c084fc; }
+    .metric-val.red { color: #f87171; }
+
+    .event-feed {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .event-entry {
+      font-size: 10.5px;
+      line-height: 1.3;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.035);
+      border-left: 2px solid var(--accent);
+      padding: 4px 7px;
+      border-radius: 4px;
+    }
+    .event-entry.fault { border-left-color: var(--red); }
+    .event-entry.reroute { border-left-color: var(--amber); }
+    .event-entry.deadlock { border-left-color: var(--accent-purple); }
+    .event-entry.recover { border-left-color: var(--green); }
+    .event-time { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 5px; font-weight: 600; }
+
+    .inspector-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      padding: 2.5px 0;
+      color: #cbd5e1;
+    }
+    .inspector-row span:first-child { color: var(--muted); }
+    .inspector-row span:last-child { font-weight: 600; font-variant-numeric: tabular-nums; }
+    .inspector-actions { margin-top: 7px; padding-top: 7px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+
+    .robot-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 2px 0 9px; }
+    .robot-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+    .robot-chip.active { background: rgba(56, 189, 248, 0.22); border-color: var(--accent); color: #ffffff; }
+    .robot-chip.faulted { border-color: rgba(239, 68, 68, 0.8); background: rgba(239, 68, 68, 0.22); color: #fecaca; }
+    .robot-chip.hidden { display: none; }
+
+    /* Bottom Camera Bar */
+    .camera-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      z-index: 25;
+      max-width: calc(100vw - 24px);
+    }
+
+    .camera-presets {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--panel-border);
+      padding: 6px;
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+    .camera-presets::-webkit-scrollbar { display: none; }
+
+    .cam-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .cam-btn:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
+    .cam-btn.active { background: #ffffff; color: #060912; }
+
+    .hint-text {
+      font-size: 11px;
+      color: rgba(203, 213, 225, 0.72);
+      background: rgba(6, 9, 18, 0.65);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      white-space: nowrap;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch { width: 8px; height: 8px; border-radius: 50%; }
+
+    .mobile-tab-bar { display: none; }
+
+    #fallback {
+      display: none;
+      position: absolute;
+      inset: 0;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      flex-direction: column;
+      gap: 14px;
+      z-index: 20;
+    }
+
+    /* =====================================================================
+       v0.3 BENCHMARK LAB FULL-SCREEN OVERLAY DASHBOARD
+    ===================================================================== */
+    #benchmark-lab-overlay {
+      display: none;
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.09), transparent 48%),
+                  radial-gradient(circle at 86% 8%, rgba(168, 85, 247, 0.09), transparent 44%),
+                  #060912;
+      z-index: 50;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 20px 24px 40px;
+    }
+
+    #benchmark-lab-overlay.open {
+      display: block;
+    }
+
+    .bench-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .bench-card {
+      background: rgba(11, 17, 32, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    .bench-config {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bench-title-block h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .bench-title-block p {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .bench-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .bench-field label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .bench-field select,
+    .bench-field input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 9px;
+      color: #f8fafc;
+      font-size: 13px;
+      padding: 8px 10px;
+      outline: none;
+    }
+
+    .bench-field select option {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+
+    .bench-field select:focus,
+    .bench-field input:focus {
+      border-color: var(--accent);
+    }
+
+    .bench-field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .seed-row {
+      display: flex;
+      gap: 7px;
+    }
+
+    .seed-row input {
+      flex: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .seed-row .hud-btn {
+      width: auto;
+      padding: 7px 11px;
+      flex-shrink: 0;
+    }
+
+    .scenario-desc {
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: #cbd5e1;
+      background: rgba(56, 189, 248, 0.07);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+
+    .bench-progress-wrap {
+      display: none;
+    }
+
+    .bench-progress-track {
+      height: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .bench-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-purple));
+      transition: width 0.12s linear;
+    }
+
+    .bench-progress-text {
+      font-size: 11px;
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bench-main {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .bench-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 460px;
+      gap: 12px;
+      color: var(--muted);
+    }
+
+    .bench-empty h2 {
+      color: #f8fafc;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .bench-empty p {
+      max-width: 520px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .bench-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .bench-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    #bench-results {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .bench-meta-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 12px;
+      color: #cbd5e1;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+    }
+
+    .bench-policy-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .bench-policy-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+
+    .bpc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .bpc-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .bpc-trials {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .bpc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .bpc-kpi {
+      background: rgba(255, 255, 255, 0.035);
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+
+    .bpc-kpi-lbl {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .bpc-kpi-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bpc-kpi-val small,
+    .bpc-kpi-val span {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .bpc-kpi-val.val-red { color: #f87171; }
+    .bpc-kpi-val.val-green { color: #4ade80; }
+
+    .bench-charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .bench-chart-card h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 3px;
+    }
+
+    .bench-chart-card .chart-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .bench-chart-card canvas {
+      display: block;
+      width: 100%;
+    }
+
+    .bench-table-wrap {
+      overflow-x: auto;
+    }
+
+    .bench-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .bench-table th,
+    .bench-table td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bench-table th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .th-sub {
+      font-size: 9.5px;
+      font-weight: 500;
+      color: var(--muted);
+      text-transform: none;
+      margin-top: 2px;
+    }
+
+    .td-metric { font-weight: 600; color: #f1f5f9; }
+    .td-unit { color: var(--muted); font-size: 11px; }
+    .td-range { color: var(--muted); font-size: 10.5px; }
+
+    /* Metric definitions collapsible glossary */
+    details.bench-glossary summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      color: #f8fafc;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.bench-glossary summary::after {
+      content: "Expand";
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    details.bench-glossary[open] summary::after {
+      content: "Collapse";
+    }
+
+    .glossary-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .glossary-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .glossary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-size: 12px;
+    }
+
+    .glossary-unit {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .glossary-item p {
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    /* =====================================================================
+       MOBILE LAYOUT (<= 960px)
+    ===================================================================== */
+    @media (max-width: 960px) {
+      .twin-nav {
+        height: 54px;
+        padding: 0 12px;
+        gap: 8px;
+      }
+      .twin-nav-logo img { height: 21px; }
+      .twin-nav-links { display: none; }
+      .version-pill { display: none; }
+      .mode-btn { font-size: 11.5px; padding: 5px 10px; }
+
+      #viewport,
+      #benchmark-lab-overlay {
+        top: 54px;
+      }
+
+      #benchmark-lab-overlay {
+        padding: 12px 12px 28px;
+      }
+
+      .bench-shell {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .bench-config {
+        position: static;
+      }
+
+      .bench-charts-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-tab-bar {
+        position: fixed;
+        top: 64px;
+        left: 12px;
+        right: 12px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        padding: 5px;
+        background: var(--panel);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid var(--panel-border);
+        border-radius: 14px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        z-index: 35;
+      }
+
+      body[data-app-mode="benchmark"] .mobile-tab-bar,
+      body[data-app-mode="benchmark"] .camera-bar {
+        display: none;
+      }
+
+      .mobile-tab-btn {
+        appearance: none;
+        border: 1px solid transparent;
+        background: transparent;
+        color: #cbd5e1;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 8px 6px;
+        border-radius: 10px;
+        cursor: pointer;
+        text-align: center;
+      }
+
+      .mobile-tab-btn.active {
+        background: rgba(56, 189, 248, 0.2);
+        border-color: rgba(56, 189, 248, 0.6);
+        color: #ffffff;
+      }
+
+      .controls-panel,
+      .right-stack {
+        top: 118px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-height: calc(100dvh - 196px);
+      }
+
+      .right-stack { display: block; }
+
+      .controls-panel,
+      .telemetry-panel,
+      .inspector-panel {
+        display: none;
+        max-height: calc(100dvh - 196px);
+        overflow-y: auto;
+      }
+
+      body[data-mobile-tab="controls"] .controls-panel { display: block; }
+      body[data-mobile-tab="telemetry"] .telemetry-panel { display: block; }
+      body[data-mobile-tab="inspector"] .inspector-panel { display: block; }
+
+      .panel-close-btn { display: inline-block; }
+
+      .camera-bar {
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        max-width: calc(100vw - 20px);
+      }
+      .cam-btn { font-size: 11px; padding: 7px 11px; }
+      .hint-text { display: none; }
+      .zone-label { font-size: 9.5px; padding: 3px 7px; }
+    }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body data-app-mode="live" data-ros2-disabled="true">
+  <script>window.__SIMULACRA_PUBLIC_MODE__ = true;</script>
+
+  <header class="twin-nav">
+    <div class="twin-nav-left">
+      <a href="index.html" class="twin-nav-logo">
+        <img src="IMG_0640.png" alt="Simulacra Labs">
+      </a>
+      <span class="version-pill" id="env-mode-pill">Twin v0.6.1 · Browser Simulation (Public Standalone)</span>
+    </div>
+
+    <div class="mode-switcher" role="tablist" aria-label="Simulation Mode">
+      <button class="mode-btn active" data-app-mode="live" role="tab">Live 3D Twin</button>
+      <button class="mode-btn" data-app-mode="benchmark" role="tab">Benchmark Lab</button>
+    </div>
+
+    <nav class="twin-nav-links">
+      <a href="index.html">Home</a>
+      <a href="warehouse.html">Warehouse 2D</a>
+      <a href="twin.html" class="active">3D Twin</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Mobile Separate Collapsible Tabs (Live 3D mode) -->
+  <div class="mobile-tab-bar" role="tablist" aria-label="HUD Panels">
+    <button class="mobile-tab-btn" data-tab="controls" role="tab" aria-selected="false">Controls</button>
+    <button class="mobile-tab-btn" data-tab="telemetry" role="tab" aria-selected="false">Telemetry</button>
+    <button class="mobile-tab-btn" data-tab="inspector" role="tab" aria-selected="false">Inspector</button>
+  </div>
+
+  <main id="viewport">
+    <div id="labels-layer"></div>
+    <div id="fallback">
+      <div>
+        <h2 id="fallback-title">3D Renderer Unavailable</h2>
+        <p id="fallback-desc" style="margin:6px auto 0;max-width:440px;line-height:1.5;">Live 3D rendering requires WebGL and Three.js, but the headless Benchmark Lab works completely offline in any browser.</p>
+      </div>
+      <button class="hud-btn accent-grad" id="btn-fallback-bench" style="width:auto;padding:9px 18px;" data-app-mode="benchmark">Open Benchmark Lab</button>
+    </div>
+  </main>
+
+  <!-- Live 3D Controls Panel -->
+  <aside class="hud-panel controls-panel" id="controls-panel">
+    <div class="panel-header">
+      <span class="panel-title">Twin v0.6.1 Controls</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="status-dot" id="sim-status">Live</span>
+        <button class="panel-close-btn" data-close-tab="true">Done</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <div class="btn-row" style="margin-bottom:7px;">
+        <button class="hud-btn primary" id="btn-toggle-run">Pause</button>
+        <button class="hud-btn" id="btn-reset">Reset</button>
+      </div>
+      <button class="hud-btn accent-grad" id="btn-open-bench">Open Benchmark Lab</button>
+    </div>
+
+    <!-- v0.2 Dynamic Failure Injection -->
+    <div class="control-group control-section-divider">
+      <div class="control-label">
+        <span>Failure Injection</span>
+        <span id="fault-count-label">0 Active</span>
+      </div>
+      <div class="btn-row" style="margin-bottom:7px;">
+        <button class="hud-btn warn" id="btn-block-aisle">Block Aisle</button>
+        <button class="hud-btn danger" id="btn-fault-robot">Robot Fault</button>
+      </div>
+      <button class="hud-btn recover" id="btn-clear-faults" style="margin-bottom:8px;">Clear All Faults</button>
+      <label class="toggle-item">
+        <span>Auto-Fault Stress Mode</span>
+        <input type="checkbox" id="toggle-auto-fault">
+      </label>
+    </div>
+
+    <div class="control-group control-section-divider">
+      <div class="control-label">
+        <span>Active Fleet</span>
+        <span id="fleet-label">5 AMRs</span>
+      </div>
+      <div class="btn-row">
+        <button class="hud-btn" data-fleet="1">1 Robot</button>
+        <button class="hud-btn active" data-fleet="5">5 Robots</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <div class="control-label">
+        <span>Coordination Policy</span>
+        <span id="policy-label">Balanced</span>
+      </div>
+      <div class="btn-row-3">
+        <button class="hud-btn" data-policy="free">Free</button>
+        <button class="hud-btn active" data-policy="balanced">Balanced</button>
+        <button class="hud-btn" data-policy="strict">Strict</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <div class="control-label">
+        <span>Playback Speed</span>
+        <span id="speed-label">1.0x</span>
+      </div>
+      <div class="btn-row-3">
+        <button class="hud-btn" data-speed="0.5">0.5x</button>
+        <button class="hud-btn active" data-speed="1">1.0x</button>
+        <button class="hud-btn" data-speed="2">2.0x</button>
+      </div>
+    </div>
+
+    <div class="control-group control-section-divider">
+      <div class="control-label"><span>Visualization Layers</span></div>
+      <div class="toggle-list">
+        <label class="toggle-item">
+          <span>Navigation Waypoint Graph</span>
+          <input type="checkbox" id="toggle-graph" checked>
+        </label>
+        <label class="toggle-item">
+          <span>Collision Boundaries</span>
+          <input type="checkbox" id="toggle-boundaries" checked>
+        </label>
+        <label class="toggle-item">
+          <span>Zone Labels</span>
+          <input type="checkbox" id="toggle-labels" checked>
+        </label>
+        <label class="toggle-item">
+          <span>LiDAR Scan Rays (AMR-01)</span>
+          <input type="checkbox" id="toggle-lidar">
+        </label>
+        <label class="toggle-item">
+          <span>Traffic Reservation Zones</span>
+          <input type="checkbox" id="toggle-zones" checked>
+        </label>
+        <label class="toggle-item">
+          <span>Congestion Heatmap</span>
+          <input type="checkbox" id="toggle-heatmap">
+        </label>
+      </div>
+    </div>
+
+    
+
+    <div class="legend">
+      <span class="legend-item"><span class="swatch" style="background:#22c55e"></span>Clear</span>
+      <span class="legend-item"><span class="swatch" style="background:#f59e0b"></span>Reroute</span>
+      <span class="legend-item"><span class="swatch" style="background:#ef4444"></span>Blocked/Fault</span>
+      <span class="legend-item"><span class="swatch" style="background:#a855f7"></span>Deadlock</span>
+    </div>
+  </aside>
+
+  <!-- Right Stack: Live Telemetry + Robot Inspector -->
+  <div class="right-stack">
+    <aside class="hud-panel telemetry-panel" id="telemetry-panel">
+      <div class="panel-header">
+        <span class="panel-title">Fleet Telemetry</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:11px;color:var(--muted)" id="sim-clock">00:00</span>
+          <button class="panel-close-btn" data-close-tab="true">Done</button>
+        </div>
+      </div>
+
+      <div class="metric-grid">
+        <div class="metric-box">
+          <div class="metric-name">Operational</div>
+          <div class="metric-val cyan" id="metric-active">5 / 5</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-name">Tasks Done</div>
+          <div class="metric-val green" id="metric-tasks">0</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-name">Reroutes</div>
+          <div class="metric-val amber" id="metric-reroutes">0</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-name">Deadlocks</div>
+          <div class="metric-val purple" id="metric-deadlocks">0</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-name">Avg Recovery</div>
+          <div class="metric-val green" id="metric-recovery">—</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-name">Yield / OvLP</div>
+          <div class="metric-val" id="metric-conflicts">0 / 0</div>
+        </div>
+      </div>
+
+      <div class="event-feed" id="event-feed">
+        <div class="event-entry">
+          <span class="event-time">00:00</span>Fleet nominal · Fixed-dt engine active
+        </div>
+      </div>
+    </aside>
+
+    <aside class="hud-panel inspector-panel" id="inspector-panel">
+      <div class="panel-header">
+        <span class="panel-title">Robot Inspector</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:11px;color:var(--accent);font-weight:700" id="insp-id">AMR-01</span>
+          <button class="panel-close-btn" data-close-tab="true">Done</button>
+        </div>
+      </div>
+
+      <div class="robot-chips" id="robot-chips"></div>
+      <div class="inspector-row"><span>Control</span><span id="insp-control">Internal</span></div>
+      <div class="inspector-row"><span>Backend</span><span id="insp-backend">Internal JS</span></div>
+      <div class="inspector-row"><span>Mission</span><span id="insp-mission">Inbound Pickup</span></div>
+      <div class="inspector-row"><span>State</span><span id="insp-state">Cruising</span></div>
+      <div class="inspector-row"><span>Payload</span><span id="insp-payload">Empty</span></div>
+      <div class="inspector-row"><span>Speed</span><span id="insp-speed">0.0 m/s</span></div>
+      <div class="inspector-row"><span>Battery</span><span id="insp-battery">100%</span></div>
+      <div class="inspector-row"><span>Last Recovery</span><span id="insp-recovery">—</span></div>
+      <div class="inspector-row"><span>Position</span><span id="insp-pos">(0.0, 0.0)</span></div>
+      <div class="inspector-actions">
+        <button class="hud-btn danger" id="btn-insp-fault">Trigger Breakdown</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Bottom Camera Presets (Live 3D mode) -->
+  <div class="camera-bar">
+    <div class="camera-presets">
+      <button class="cam-btn active" data-cam="overview">Overview</button>
+      <button class="cam-btn" data-cam="isometric">Isometric</button>
+      <button class="cam-btn" data-cam="top">Top-Down</button>
+      <button class="cam-btn" data-cam="dock">Inbound &amp; Racks</button>
+      <button class="cam-btn" data-cam="follow">Follow Selected</button>
+    </div>
+    <div class="hint-text">Drag to orbit · Scroll to zoom · Right-drag to pan · Click any robot to inspect</div>
+  </div>
+
+  <!-- =======================================================================
+       v0.3 BENCHMARK LAB DASHBOARD OVERLAY
+  ======================================================================== -->
+  <section id="benchmark-lab-overlay" aria-label="Benchmark Lab">
+    <div class="bench-shell">
+
+      <!-- Left Configuration Column -->
+      <aside class="bench-card bench-config">
+        <div class="bench-title-block">
+          <h1>Benchmark Lab · v0.6.1</h1>
+          <p>Preserves the independently audited v0.3.2 deterministic two-phase (20 Hz) engine with exact swept OBB collision geometry (0.92 × 1.18 m), permutation invariance, full SLA accounting, and Three.js-/ROS-free execution.</p>
+        </div>
+
+        <div class="bench-field">
+          <label for="bench-profile">Benchmark Profile</label>
+          <select id="bench-profile"></select>
+        </div>
+        <div class="scenario-desc" id="bench-profile-desc"></div>
+
+        <div class="bench-field">
+          <label for="bench-scenario">Test Scenario</label>
+          <select id="bench-scenario"></select>
+        </div>
+        <div class="scenario-desc" id="bench-scenario-desc"></div>
+
+        <div class="bench-field-row">
+          <div class="bench-field">
+            <label for="bench-fleet">Fleet Size</label>
+            <select id="bench-fleet">
+              <option value="1">1 Robot</option>
+              <option value="5" selected>5 Robots</option>
+            </select>
+          </div>
+          <div class="bench-field">
+            <label for="bench-policy">Policy Mode</label>
+            <select id="bench-policy">
+              <option value="compare_all" selected>Compare All (3)</option>
+              <option value="free">Free</option>
+              <option value="balanced">Balanced</option>
+              <option value="strict">Strict</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bench-field-row">
+          <div class="bench-field">
+            <label for="bench-duration">Sim Duration</label>
+            <select id="bench-duration">
+              <option value="60">60 sec</option>
+              <option value="120">120 sec</option>
+              <option value="300" selected>300 sec</option>
+              <option value="600">600 sec</option>
+            </select>
+          </div>
+          <div class="bench-field">
+            <label for="bench-trials">Repeated Trials</label>
+            <select id="bench-trials">
+              <option value="1">1 Trial</option>
+              <option value="5" selected>5 Trials</option>
+              <option value="10">10 Trials</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bench-field">
+          <label for="bench-seed">Random Seed (Reproducible)</label>
+          <div class="seed-row">
+            <input type="number" id="bench-seed" value="42" min="0" step="1">
+            <button class="hud-btn" id="btn-random-seed" type="button">Random</button>
+          </div>
+        </div>
+
+        <button class="hud-btn primary" id="btn-run-benchmark" type="button" style="padding:10px 12px;font-size:13px;">
+          Run Benchmark
+        </button>
+
+        <div class="bench-progress-wrap" id="bench-progress-wrap">
+          <div class="bench-progress-track">
+            <div class="bench-progress-bar" id="bench-progress-bar"></div>
+          </div>
+          <div class="bench-progress-text" id="bench-progress-text">Ready</div>
+        </div>
+
+        <div class="control-section-divider">
+          <div class="control-label"><span>Experiment Exports</span></div>
+          <div class="btn-row">
+            <button class="hud-btn" id="btn-export-csv" type="button" disabled>Download CSV</button>
+            <button class="hud-btn" id="btn-export-json" type="button" disabled>Download JSON</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Analytics Results Column -->
+      <div class="bench-main">
+        <div class="bench-card bench-empty" id="bench-empty">
+          <h2>Simulacra Twin v0.4.2 — Benchmark Lab (Audited v0.3.2 Core)</h2>
+          <p>Select a benchmark profile (Fair Mode default or Operational Speed Profile), scenario, fleet size, duration, repeated trial count, and random seed (including 0) on the left, then click <strong>Run Benchmark</strong>.</p>
+          <div class="bench-badges">
+            <span class="bench-badge">Exact Swept OBB (0.92 × 1.18 m)</span>
+            <span class="bench-badge">Permutation-Invariant (20 Hz)</span>
+            <span class="bench-badge">Fair Mode (Equal Speed)</span>
+            <span class="bench-badge">SLA Lead Time &amp; Adherence</span>
+          </div>
+        </div>
+
+        <div id="bench-results">
+          <div class="bench-meta-summary" id="bench-meta-summary"></div>
+
+          <div class="bench-policy-cards" id="bench-policy-cards"></div>
+
+          <div class="bench-charts-grid">
+            <div class="bench-card bench-chart-card">
+              <h3>Throughput &amp; Efficiency Comparison</h3>
+              <div class="chart-sub">Mean across trials with ±1 SD error bars (normalized per metric scale; exact values labeled)</div>
+              <canvas id="chart-performance"></canvas>
+            </div>
+            <div class="bench-card bench-chart-card">
+              <h3>Throughput Over Simulated Time</h3>
+              <div class="chart-sub">Cumulative tasks per simulated minute sampled every 10s (trial average)</div>
+              <canvas id="chart-throughput-time"></canvas>
+            </div>
+          </div>
+
+          <div class="bench-card bench-chart-card">
+            <h3>Congestion, Safety &amp; Recovery Comparison</h3>
+            <div class="chart-sub">Separated physical overlaps, safety boundary violations, closing near misses, exclusive wait time, resolved deadlock cycles, and reroute recovery latency</div>
+            <canvas id="chart-congestion-recovery"></canvas>
+          </div>
+
+          <div class="bench-card">
+            <h3 style="font-size:13.5px;font-weight:700;margin-bottom:10px;">Statistical Summary Table (Mean ± SD &amp; Min–Max Range)</h3>
+            <div class="bench-table-wrap">
+              <table class="bench-table" id="bench-summary-table"></table>
+            </div>
+          </div>
+
+          <div class="bench-card">
+            <details class="bench-glossary">
+              <summary>Metric Definitions, Units &amp; Mathematical Formulas</summary>
+              <div class="glossary-grid" id="bench-metric-glossary"></div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Benchmark Lab initializes completely independently of Three.js / WebGL / CDN -->
+  <script type="module" src="benchmark-lab.js?v=0.6.1-public.1"></script>
+  <script type="module" src="twin.js?v=0.6.1-public.1" onerror="document.getElementById('fallback').style.display='flex';"></script>
+  <script>
+    window.addEventListener('error', function (ev) {
+      if (!window.__SIMULACRA_LIVE_3D_READY__ && ev && ev.message && /three|module|import/i.test(ev.message)) {
+        var fb = document.getElementById('fallback');
+        if (fb) fb.style.display = 'flex';
+      }
+    });
+    setTimeout(function () {
+      if (!window.__SIMULACRA_LIVE_3D_READY__) {
+        var fb = document.getElementById('fallback');
+        if (fb) fb.style.display = 'flex';
+      }
+    }, 3500);
+  </script>
+</body>
+</html>
