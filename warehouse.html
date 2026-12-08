@@ -10,22 +10,18 @@
 <body>
 
 <nav>
-
   <div class="nav-logo">
     <a href="index.html">
-      <img
-        src="IMG_0631.png"
-        alt="Simulacra"
-        class="nav-logo-image">
+      <img src="IMG_0631.png" alt="Simulacra" class="nav-logo-image">
     </a>
   </div>
 
   <div class="nav-links">
     <a href="index.html">Home</a>
     <a href="warehouse.html">Warehouse Mode</a>
+    <a href="twin.html">3D Twin</a>
     <a href="contact.html">Contact</a>
   </div>
-
 </nav>
 
 <main class="page">
@@ -37,27 +33,46 @@
   </p>
 
   <p class="sub-text">
-    Compare free routing, balanced routing, and strict routing across the same warehouse layout.
+    Compare free routing, balanced routing and strict routing across the same warehouse layout.
   </p>
 
   <div class="demo-card">
-    <h2>Live Prototype</h2>
+    <h2>3D Warehouse Twin</h2>
+
+    <p>Simulacra Twin v0.6.1</p>
 
     <p>
-      Explore the current Streamlit demo and test coordination policies in real time.
+      Explore autonomous mobile robot fleets, traffic coordination,
+      fault recovery, live telemetry and deterministic benchmarking
+      within our interactive 3D simulation environment.
     </p>
 
-    <a
-      href="https://simulacra-warehouse.streamlit.app"
-      target="_blank"
-      class="button primary"
-    >
-      Open Live Demo
+    <a href="twin.html" class="button primary">
+      Launch 3D Twin
+    </a>
+
+    <p>
+      Public standalone simulation. No physical robot control.
+    </p>
+  </div>
+
+  <div class="demo-card">
+    <h2>Original 2D Prototype</h2>
+
+    <p>
+      Explore our original Streamlit demonstration and compare
+      robot coordination policies.
+    </p>
+
+    <a href="https://simulacra-warehouse.streamlit.app"
+       target="_blank"
+       rel="noopener"
+       class="button primary">
+      Open 2D Demo
     </a>
   </div>
 
   <section class="metrics">
-
     <h2>What it measures</h2>
 
     <div class="metric-grid">
@@ -66,11 +81,9 @@
       <div>Conflict Events</div>
       <div>Tasks Completed</div>
     </div>
-
   </section>
 
   <section class="why-section">
-
     <h2>Why it matters</h2>
 
     <p>
@@ -82,9 +95,9 @@
     </p>
 
     <p>
-      Warehouse Mode provides a controlled environment for evaluating routing strategies, congestion, and fleet behaviour before deployment.
+      Warehouse Mode provides a controlled environment for evaluating
+      routing strategies, congestion and fleet behaviour before deployment.
     </p>
-
   </section>
 
 </main>
