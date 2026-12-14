@@ -1,0 +1,283 @@
+{
+  "schemaVersion": "simulacra.warehouse.v1",
+  "metadata": {
+    "projectId": "small_distribution_v07",
+    "shortLabel": "Small Distribution (32 × 22 m)",
+    "name": "Small Distribution Warehouse (Fictional v0.7 Template)",
+    "sizeClass": "small",
+    "floorAreaM2": 704,
+    "isFictionalTemplate": true,
+    "disclaimer": "Fictional ~704 m² regional SME distribution unit (v0.7 compatible). Simulated estimates only — not an existing customer facility.",
+    "defaultFixedRatePerHr": 210,
+    "defaultPeakBaseRatePerHr": 190,
+    "defaultPeakMultiplier": 2.2,
+    "recommendedGridPitchM": 1.75
+  },
+  "dimensions": {
+    "lengthM": 32,
+    "widthM": 22,
+    "wallHeightM": 5,
+    "defaultAisleWidthM": 3.6,
+    "gridSnapM": 0.5
+  },
+  "stationDefaults": {
+    "inbound": {
+      "slots": 1,
+      "serviceTimeSec": 12
+    },
+    "packing": {
+      "slots": 1,
+      "serviceTimeSec": 16
+    },
+    "outbound": {
+      "slots": 1,
+      "serviceTimeSec": 11
+    },
+    "charging": {
+      "slots": 1,
+      "serviceTimeSec": 0
+    }
+  },
+  "layout": {
+    "elements": [
+      {
+        "id": "rack_01",
+        "type": "rack",
+        "label": "Aisle Rack A",
+        "x": -4.5,
+        "z": -4,
+        "width": 1.8,
+        "depth": 6,
+        "rotationDeg": 0,
+        "levels": 3
+      },
+      {
+        "id": "rack_02",
+        "type": "rack",
+        "label": "Aisle Rack B",
+        "x": 1,
+        "z": -4,
+        "width": 1.8,
+        "depth": 6,
+        "rotationDeg": 0,
+        "levels": 3
+      },
+      {
+        "id": "rack_03",
+        "type": "rack",
+        "label": "Aisle Rack C",
+        "x": 6.5,
+        "z": -4,
+        "width": 1.8,
+        "depth": 6,
+        "rotationDeg": 0,
+        "levels": 3
+      },
+      {
+        "id": "rack_04",
+        "type": "rack",
+        "label": "Bulk Rack D",
+        "x": 1,
+        "z": 3.5,
+        "width": 8,
+        "depth": 1.8,
+        "rotationDeg": 0,
+        "levels": 2
+      },
+      {
+        "id": "col_01",
+        "type": "column",
+        "label": "Column NW",
+        "x": -8.5,
+        "z": -8,
+        "width": 0.6,
+        "depth": 0.6,
+        "rotationDeg": 0
+      },
+      {
+        "id": "col_02",
+        "type": "column",
+        "label": "Column NE",
+        "x": 10.5,
+        "z": -8,
+        "width": 0.6,
+        "depth": 0.6,
+        "rotationDeg": 0
+      },
+      {
+        "id": "obs_01",
+        "type": "obstacle",
+        "label": "Pallet Wrapper",
+        "x": -8.5,
+        "z": 4,
+        "width": 1.8,
+        "depth": 1.8,
+        "rotationDeg": 0
+      },
+      {
+        "id": "rest_01",
+        "type": "restricted",
+        "label": "Pedestrian Walkway (No AMR)",
+        "x": 1,
+        "z": -9.8,
+        "width": 12,
+        "depth": 1.6,
+        "rotationDeg": 0
+      },
+      {
+        "id": "lane_01",
+        "type": "one_way_lane",
+        "label": "Northbound Trunk",
+        "x": -1.75,
+        "z": -4,
+        "width": 2.6,
+        "depth": 6.2,
+        "rotationDeg": 0,
+        "direction": "north"
+      },
+      {
+        "id": "lane_02",
+        "type": "one_way_lane",
+        "label": "Southbound Trunk",
+        "x": 3.75,
+        "z": -4,
+        "width": 2.6,
+        "depth": 6.2,
+        "rotationDeg": 0,
+        "direction": "south"
+      },
+      {
+        "id": "IN_1",
+        "type": "inbound",
+        "label": "Goods-In Bay 1",
+        "x": -14,
+        "z": -4.5,
+        "width": 2.6,
+        "depth": 3,
+        "rotationDeg": 0,
+        "slots": 1,
+        "serviceTimeSec": 12
+      },
+      {
+        "id": "IN_2",
+        "type": "inbound",
+        "label": "Goods-In Bay 2",
+        "x": -14,
+        "z": 1.5,
+        "width": 2.6,
+        "depth": 3,
+        "rotationDeg": 0,
+        "slots": 1,
+        "serviceTimeSec": 12
+      },
+      {
+        "id": "OUT_1",
+        "type": "outbound",
+        "label": "Dispatch Bay 1",
+        "x": 14,
+        "z": -4.5,
+        "width": 2.6,
+        "depth": 3,
+        "rotationDeg": 0,
+        "slots": 1,
+        "serviceTimeSec": 11
+      },
+      {
+        "id": "OUT_2",
+        "type": "outbound",
+        "label": "Dispatch Bay 2",
+        "x": 14,
+        "z": 1.5,
+        "width": 2.6,
+        "depth": 3,
+        "rotationDeg": 0,
+        "slots": 1,
+        "serviceTimeSec": 11
+      },
+      {
+        "id": "PK_1",
+        "type": "packing",
+        "label": "Pack Bench 1",
+        "x": -2,
+        "z": 9,
+        "width": 3.2,
+        "depth": 2.2,
+        "rotationDeg": 0,
+        "slots": 1,
+        "serviceTimeSec": 16
+      },
+      {
+        "id": "PK_2",
+        "type": "packing",
+        "label": "Pack Bench 2",
+        "x": 5,
+        "z": 9,
+        "width": 3.2,
+        "depth": 2.2,
+        "rotationDeg": 0,
+        "slots": 1,
+        "serviceTimeSec": 16
+      },
+      {
+        "id": "CH_1",
+        "type": "charging",
+        "label": "Charger 1",
+        "x": -13.5,
+        "z": 9.2,
+        "width": 1.6,
+        "depth": 1.4,
+        "rotationDeg": 0,
+        "slots": 1
+      },
+      {
+        "id": "CH_2",
+        "type": "charging",
+        "label": "Charger 2",
+        "x": -10.5,
+        "z": 9.2,
+        "width": 1.6,
+        "depth": 1.4,
+        "rotationDeg": 0,
+        "slots": 1
+      },
+      {
+        "id": "CH_3",
+        "type": "charging",
+        "label": "Charger 3",
+        "x": -7.5,
+        "z": 9.2,
+        "width": 1.6,
+        "depth": 1.4,
+        "rotationDeg": 0,
+        "slots": 1
+      }
+    ]
+  },
+  "fleet": {
+    "profileId": "generic_standard_amr",
+    "profileLabel": "Generic Standard Warehouse AMR (Estimated)",
+    "profileClassification": "generic_estimated_profile",
+    "profileDisclaimer": "Generic estimated engineering profile (0.92 x 1.18 m, 2.85 m/s max) — not a validated commercial manufacturer model.",
+    "chassis": {
+      "widthM": 0.92,
+      "lengthM": 1.18,
+      "heightM": 0.5
+    },
+    "dynamics": {
+      "maxVelocityMs": 2.85,
+      "maxAccelMs2": 2.4,
+      "maxDecelMs2": 3.6
+    },
+    "payloadCapacityKg": 300,
+    "battery": {
+      "capacityWh": 1200,
+      "drainBaseW": 90,
+      "drainMoveCoeff": 0.16,
+      "chargeRateW": 480,
+      "lowBatteryPct": 24,
+      "targetChargePct": 88
+    },
+    "safetyClearanceM": 0.35,
+    "robotCount": 15
+  }
+}

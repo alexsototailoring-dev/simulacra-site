@@ -1,0 +1,666 @@
+{
+  "schemaVersion": "simulacra.warehouse.v1",
+  "metadata": {
+    "projectId": "large_regional_hub_v08",
+    "shortLabel": "Large Regional Hub (110 × 72 m)",
+    "name": "Large High-Bay Regional Fulfilment Hub (Fictional v0.8 Benchmark)",
+    "sizeClass": "large",
+    "floorAreaM2": 7920,
+    "isFictionalTemplate": true,
+    "disclaimer": "Fictional ~7,920 m² regional fulfilment hub designed to evaluate large fleets up to 250 AMRs with physical OBB clearance. Simulated results only.",
+    "defaultFixedRatePerHr": 1200,
+    "defaultPeakBaseRatePerHr": 1050,
+    "defaultPeakMultiplier": 2.1,
+    "recommendedGridPitchM": 2.5
+  },
+  "dimensions": {
+    "lengthM": 110,
+    "widthM": 72,
+    "wallHeightM": 9.5,
+    "defaultAisleWidthM": 5,
+    "gridSnapM": 0.5
+  },
+  "stationDefaults": {
+    "inbound": {
+      "slots": 3,
+      "serviceTimeSec": 12
+    },
+    "packing": {
+      "slots": 3,
+      "serviceTimeSec": 16
+    },
+    "outbound": {
+      "slots": 3,
+      "serviceTimeSec": 11
+    },
+    "charging": {
+      "slots": 4,
+      "serviceTimeSec": 0
+    }
+  },
+  "layout": {
+    "elements": [
+      {
+        "id": "rack_01",
+        "type": "rack",
+        "label": "High-Bay N-1",
+        "x": -34,
+        "z": -18,
+        "width": 2.6,
+        "depth": 14,
+        "rotationDeg": 0,
+        "levels": 5
+      },
+      {
+        "id": "rack_02",
+        "type": "rack",
+        "label": "High-Bay N-2",
+        "x": -22,
+        "z": -18,
+        "width": 2.6,
+        "depth": 14,
+        "rotationDeg": 0,
+        "levels": 5
+      },
+      {
+        "id": "rack_03",
+        "type": "rack",
+        "label": "High-Bay N-3",
+        "x": -10,
+        "z": -18,
+        "width": 2.6,
+        "depth": 14,
+        "rotationDeg": 0,
+        "levels": 5
+      },
+      {
+        "id": "rack_04",
+        "type": "rack",
+        "label": "High-Bay N-4",
+        "x": 10,
+        "z": -18,
+        "width": 2.6,
+        "depth": 14,
+        "rotationDeg": 0,
+        "levels": 5
+      },
+      {
+        "id": "rack_05",
+        "type": "rack",
+        "label": "High-Bay N-5",
+        "x": 22,
+        "z": -18,
+        "width": 2.6,
+        "depth": 14,
+        "rotationDeg": 0,
+        "levels": 5
+      },
+      {
+        "id": "rack_06",
+        "type": "rack",
+        "label": "High-Bay N-6",
+        "x": 34,
+        "z": -18,
+        "width": 2.6,
+        "depth": 14,
+        "rotationDeg": 0,
+        "levels": 5
+      },
+      {
+        "id": "rack_07",
+        "type": "rack",
+        "label": "High-Bay S-7",
+        "x": -34,
+        "z": 8,
+        "width": 2.6,
+        "depth": 14,
+        "rotationDeg": 0,
+        "levels": 5
+      },
+      {
+        "id": "rack_08",
+        "type": "rack",
+        "label": "High-Bay S-8",
+        "x": -22,
+        "z": 8,
+        "width": 2.6,
+        "depth": 14,
+        "rotationDeg": 0,
+        "levels": 5
+      },
+      {
+        "id": "rack_09",
+        "type": "rack",
+        "label": "High-Bay S-9",
+        "x": -10,
+        "z": 8,
+        "width": 2.6,
+        "depth": 14,
+        "rotationDeg": 0,
+        "levels": 5
+      },
+      {
+        "id": "rack_10",
+        "type": "rack",
+        "label": "High-Bay S-10",
+        "x": 10,
+        "z": 8,
+        "width": 2.6,
+        "depth": 14,
+        "rotationDeg": 0,
+        "levels": 5
+      },
+      {
+        "id": "rack_11",
+        "type": "rack",
+        "label": "High-Bay S-11",
+        "x": 22,
+        "z": 8,
+        "width": 2.6,
+        "depth": 14,
+        "rotationDeg": 0,
+        "levels": 5
+      },
+      {
+        "id": "rack_12",
+        "type": "rack",
+        "label": "High-Bay S-12",
+        "x": 34,
+        "z": 8,
+        "width": 2.6,
+        "depth": 14,
+        "rotationDeg": 0,
+        "levels": 5
+      },
+      {
+        "id": "col_-42_-28",
+        "type": "column",
+        "label": "Col (-42,-28)",
+        "x": -42,
+        "z": -28,
+        "width": 0.8,
+        "depth": 0.8,
+        "rotationDeg": 0
+      },
+      {
+        "id": "col_-42_-5",
+        "type": "column",
+        "label": "Col (-42,-5)",
+        "x": -42,
+        "z": -5,
+        "width": 0.8,
+        "depth": 0.8,
+        "rotationDeg": 0
+      },
+      {
+        "id": "col_-42_21",
+        "type": "column",
+        "label": "Col (-42,21)",
+        "x": -42,
+        "z": 21,
+        "width": 0.8,
+        "depth": 0.8,
+        "rotationDeg": 0
+      },
+      {
+        "id": "col_0_-28",
+        "type": "column",
+        "label": "Col (0,-28)",
+        "x": 0,
+        "z": -28,
+        "width": 0.8,
+        "depth": 0.8,
+        "rotationDeg": 0
+      },
+      {
+        "id": "col_0_21",
+        "type": "column",
+        "label": "Col (0,21)",
+        "x": 0,
+        "z": 21,
+        "width": 0.8,
+        "depth": 0.8,
+        "rotationDeg": 0
+      },
+      {
+        "id": "col_42_-28",
+        "type": "column",
+        "label": "Col (42,-28)",
+        "x": 42,
+        "z": -28,
+        "width": 0.8,
+        "depth": 0.8,
+        "rotationDeg": 0
+      },
+      {
+        "id": "col_42_-5",
+        "type": "column",
+        "label": "Col (42,-5)",
+        "x": 42,
+        "z": -5,
+        "width": 0.8,
+        "depth": 0.8,
+        "rotationDeg": 0
+      },
+      {
+        "id": "col_42_21",
+        "type": "column",
+        "label": "Col (42,21)",
+        "x": 42,
+        "z": 21,
+        "width": 0.8,
+        "depth": 0.8,
+        "rotationDeg": 0
+      },
+      {
+        "id": "rest_control",
+        "type": "restricted",
+        "label": "Supervisor Pedestrian Island (No AMR)",
+        "x": 0,
+        "z": -32.5,
+        "width": 14,
+        "depth": 3,
+        "rotationDeg": 0
+      },
+      {
+        "id": "lane_east_mid",
+        "type": "one_way_lane",
+        "label": "Central Eastbound Highway",
+        "x": 0,
+        "z": -5,
+        "width": 72,
+        "depth": 3.6,
+        "rotationDeg": 0,
+        "direction": "east"
+      },
+      {
+        "id": "lane_west_south",
+        "type": "one_way_lane",
+        "label": "South Westbound Return",
+        "x": 0,
+        "z": 21,
+        "width": 72,
+        "depth": 3.6,
+        "rotationDeg": 0,
+        "direction": "west"
+      },
+      {
+        "id": "lane_north_west",
+        "type": "one_way_lane",
+        "label": "West Northbound Collector",
+        "x": -45,
+        "z": -4,
+        "width": 3.6,
+        "depth": 42,
+        "rotationDeg": 0,
+        "direction": "north"
+      },
+      {
+        "id": "lane_south_east",
+        "type": "one_way_lane",
+        "label": "East Southbound Collector",
+        "x": 45,
+        "z": -4,
+        "width": 3.6,
+        "depth": 42,
+        "rotationDeg": 0,
+        "direction": "south"
+      },
+      {
+        "id": "IN_1",
+        "type": "inbound",
+        "label": "Inbound Dock 1",
+        "x": -51.5,
+        "z": -25,
+        "width": 3.4,
+        "depth": 4,
+        "rotationDeg": 0,
+        "slots": 3,
+        "serviceTimeSec": 12
+      },
+      {
+        "id": "OUT_1",
+        "type": "outbound",
+        "label": "Outbound Dock 1",
+        "x": 51.5,
+        "z": -25,
+        "width": 3.4,
+        "depth": 4,
+        "rotationDeg": 0,
+        "slots": 3,
+        "serviceTimeSec": 11
+      },
+      {
+        "id": "IN_2",
+        "type": "inbound",
+        "label": "Inbound Dock 2",
+        "x": -51.5,
+        "z": -16,
+        "width": 3.4,
+        "depth": 4,
+        "rotationDeg": 0,
+        "slots": 3,
+        "serviceTimeSec": 12
+      },
+      {
+        "id": "OUT_2",
+        "type": "outbound",
+        "label": "Outbound Dock 2",
+        "x": 51.5,
+        "z": -16,
+        "width": 3.4,
+        "depth": 4,
+        "rotationDeg": 0,
+        "slots": 3,
+        "serviceTimeSec": 11
+      },
+      {
+        "id": "IN_3",
+        "type": "inbound",
+        "label": "Inbound Dock 3",
+        "x": -51.5,
+        "z": -7,
+        "width": 3.4,
+        "depth": 4,
+        "rotationDeg": 0,
+        "slots": 3,
+        "serviceTimeSec": 12
+      },
+      {
+        "id": "OUT_3",
+        "type": "outbound",
+        "label": "Outbound Dock 3",
+        "x": 51.5,
+        "z": -7,
+        "width": 3.4,
+        "depth": 4,
+        "rotationDeg": 0,
+        "slots": 3,
+        "serviceTimeSec": 11
+      },
+      {
+        "id": "IN_4",
+        "type": "inbound",
+        "label": "Inbound Dock 4",
+        "x": -51.5,
+        "z": 2,
+        "width": 3.4,
+        "depth": 4,
+        "rotationDeg": 0,
+        "slots": 3,
+        "serviceTimeSec": 12
+      },
+      {
+        "id": "OUT_4",
+        "type": "outbound",
+        "label": "Outbound Dock 4",
+        "x": 51.5,
+        "z": 2,
+        "width": 3.4,
+        "depth": 4,
+        "rotationDeg": 0,
+        "slots": 3,
+        "serviceTimeSec": 11
+      },
+      {
+        "id": "IN_5",
+        "type": "inbound",
+        "label": "Inbound Dock 5",
+        "x": -51.5,
+        "z": 11,
+        "width": 3.4,
+        "depth": 4,
+        "rotationDeg": 0,
+        "slots": 3,
+        "serviceTimeSec": 12
+      },
+      {
+        "id": "OUT_5",
+        "type": "outbound",
+        "label": "Outbound Dock 5",
+        "x": 51.5,
+        "z": 11,
+        "width": 3.4,
+        "depth": 4,
+        "rotationDeg": 0,
+        "slots": 3,
+        "serviceTimeSec": 11
+      },
+      {
+        "id": "IN_6",
+        "type": "inbound",
+        "label": "Inbound Dock 6",
+        "x": -51.5,
+        "z": 20,
+        "width": 3.4,
+        "depth": 4,
+        "rotationDeg": 0,
+        "slots": 3,
+        "serviceTimeSec": 12
+      },
+      {
+        "id": "OUT_6",
+        "type": "outbound",
+        "label": "Outbound Dock 6",
+        "x": 51.5,
+        "z": 20,
+        "width": 3.4,
+        "depth": 4,
+        "rotationDeg": 0,
+        "slots": 3,
+        "serviceTimeSec": 11
+      },
+      {
+        "id": "PK_1",
+        "type": "packing",
+        "label": "Pack Station 1",
+        "x": -32,
+        "z": 32.5,
+        "width": 4.4,
+        "depth": 3,
+        "rotationDeg": 0,
+        "slots": 3,
+        "serviceTimeSec": 16
+      },
+      {
+        "id": "PK_2",
+        "type": "packing",
+        "label": "Pack Station 2",
+        "x": -22,
+        "z": 32.5,
+        "width": 4.4,
+        "depth": 3,
+        "rotationDeg": 0,
+        "slots": 3,
+        "serviceTimeSec": 16
+      },
+      {
+        "id": "PK_3",
+        "type": "packing",
+        "label": "Pack Station 3",
+        "x": -12,
+        "z": 32.5,
+        "width": 4.4,
+        "depth": 3,
+        "rotationDeg": 0,
+        "slots": 3,
+        "serviceTimeSec": 16
+      },
+      {
+        "id": "PK_4",
+        "type": "packing",
+        "label": "Pack Station 4",
+        "x": -2,
+        "z": 32.5,
+        "width": 4.4,
+        "depth": 3,
+        "rotationDeg": 0,
+        "slots": 3,
+        "serviceTimeSec": 16
+      },
+      {
+        "id": "PK_5",
+        "type": "packing",
+        "label": "Pack Station 5",
+        "x": 8,
+        "z": 32.5,
+        "width": 4.4,
+        "depth": 3,
+        "rotationDeg": 0,
+        "slots": 3,
+        "serviceTimeSec": 16
+      },
+      {
+        "id": "PK_6",
+        "type": "packing",
+        "label": "Pack Station 6",
+        "x": 18,
+        "z": 32.5,
+        "width": 4.4,
+        "depth": 3,
+        "rotationDeg": 0,
+        "slots": 3,
+        "serviceTimeSec": 16
+      },
+      {
+        "id": "PK_7",
+        "type": "packing",
+        "label": "Pack Station 7",
+        "x": 28,
+        "z": 32.5,
+        "width": 4.4,
+        "depth": 3,
+        "rotationDeg": 0,
+        "slots": 3,
+        "serviceTimeSec": 16
+      },
+      {
+        "id": "PK_8",
+        "type": "packing",
+        "label": "Pack Station 8",
+        "x": 38,
+        "z": 32.5,
+        "width": 4.4,
+        "depth": 3,
+        "rotationDeg": 0,
+        "slots": 3,
+        "serviceTimeSec": 16
+      },
+      {
+        "id": "CH_1",
+        "type": "charging",
+        "label": "Charger Bank 1",
+        "x": -42,
+        "z": -32.8,
+        "width": 2.8,
+        "depth": 2,
+        "rotationDeg": 0,
+        "slots": 4
+      },
+      {
+        "id": "CH_2",
+        "type": "charging",
+        "label": "Charger Bank 2",
+        "x": -34,
+        "z": -32.8,
+        "width": 2.8,
+        "depth": 2,
+        "rotationDeg": 0,
+        "slots": 4
+      },
+      {
+        "id": "CH_3",
+        "type": "charging",
+        "label": "Charger Bank 3",
+        "x": -26,
+        "z": -32.8,
+        "width": 2.8,
+        "depth": 2,
+        "rotationDeg": 0,
+        "slots": 4
+      },
+      {
+        "id": "CH_4",
+        "type": "charging",
+        "label": "Charger Bank 4",
+        "x": -18,
+        "z": -32.8,
+        "width": 2.8,
+        "depth": 2,
+        "rotationDeg": 0,
+        "slots": 4
+      },
+      {
+        "id": "CH_5",
+        "type": "charging",
+        "label": "Charger Bank 5",
+        "x": 18,
+        "z": -32.8,
+        "width": 2.8,
+        "depth": 2,
+        "rotationDeg": 0,
+        "slots": 4
+      },
+      {
+        "id": "CH_6",
+        "type": "charging",
+        "label": "Charger Bank 6",
+        "x": 26,
+        "z": -32.8,
+        "width": 2.8,
+        "depth": 2,
+        "rotationDeg": 0,
+        "slots": 4
+      },
+      {
+        "id": "CH_7",
+        "type": "charging",
+        "label": "Charger Bank 7",
+        "x": 34,
+        "z": -32.8,
+        "width": 2.8,
+        "depth": 2,
+        "rotationDeg": 0,
+        "slots": 4
+      },
+      {
+        "id": "CH_8",
+        "type": "charging",
+        "label": "Charger Bank 8",
+        "x": 42,
+        "z": -32.8,
+        "width": 2.8,
+        "depth": 2,
+        "rotationDeg": 0,
+        "slots": 4
+      }
+    ]
+  },
+  "fleet": {
+    "profileId": "generic_standard_amr",
+    "profileLabel": "Generic Standard Warehouse AMR (Estimated)",
+    "profileClassification": "generic_estimated_profile",
+    "profileDisclaimer": "Generic estimated engineering profile (0.92 x 1.18 m, 2.85 m/s max) — not a validated commercial manufacturer model.",
+    "chassis": {
+      "widthM": 0.92,
+      "lengthM": 1.18,
+      "heightM": 0.5
+    },
+    "dynamics": {
+      "maxVelocityMs": 2.85,
+      "maxAccelMs2": 2.4,
+      "maxDecelMs2": 3.6
+    },
+    "payloadCapacityKg": 300,
+    "battery": {
+      "capacityWh": 1200,
+      "drainBaseW": 90,
+      "drainMoveCoeff": 0.16,
+      "chargeRateW": 480,
+      "lowBatteryPct": 24,
+      "targetChargePct": 88
+    },
+    "safetyClearanceM": 0.35,
+    "robotCount": 15
+  }
+}

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self' data:; object-src 'none'; base-uri 'self';"
+  />
+  <title>Simulacra Warehouse Twin v0.8 — Fleet Capacity Lab</title>
+  <link rel="icon" type="image/png" href="./IMG_0640.png" />
+  <link rel="stylesheet" href="./capacity-lab.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="./IMG_0640.png" alt="Simulacra Labs logo" />
+      <div>
+        <div class="brand-title">Simulacra Warehouse Twin <span style="color:#00d4ff">v0.8</span></div>
+        <div class="brand-sub">Fleet Capacity &amp; Scalability Benchmark Lab</div>
+      </div>
+    </div>
+    <nav class="topnav" aria-label="Simulacra navigation">
+      <a href="./index.html">Home</a>
+      <a href="./warehouse.html">Warehouse</a>
+      <a href="./twin.html">3D Twin</a>
+      <a href="./capacity-lab.html" class="active">Fleet Capacity Lab</a>
+    </nav>
+  </header>
+
+  <div class="mode-banner" id="modeBanner">
+    <div>
+      <span class="mode-pill precomputed" id="modePill">PRECOMPUTED BENCHMARK DATASET</span>
+      <span id="modeDetail" style="margin-left:8px;color:#cbd5e1;">Loading verified v0.8 paired-seed scientific benchmark results...</span>
+    </div>
+    <div class="disclaimer-text">
+      Software simulation only · Fictional layouts · Generic AMR profile (0.92 × 1.18 m) · No physical robot or industrial safety certification claimed.
+    </div>
+  </div>
+
+  <div class="mobile-tabs" id="mobileTabs">
+    <button type="button" data-tab="controls" class="active">Controls</button>
+    <button type="button" data-tab="viewport">3D Floor</button>
+    <button type="button" data-tab="charts">Charts</button>
+    <button type="button" data-tab="tables">Data</button>
+  </div>
+
+  <main class="layout">
+    <!-- Left Sidebar Controls -->
+    <aside class="sidebar panel-section" data-section="controls">
+      <section class="card">
+        <h2 class="card-title">Experiment Controls</h2>
+
+        <div class="field">
+          <label for="selWarehouse">Warehouse Environment</label>
+          <select id="selWarehouse">
+            <option value="medium_scottish_dc_v08" selected>Medium Scottish DC (56 × 38 m · v0.7 Layout)</option>
+            <option value="small_distribution_v07">Small Distribution (32 × 22 m · v0.7 Template)</option>
+            <option value="large_regional_hub_v08">Large Regional Hub (110 × 72 m · v0.8 Benchmark)</option>
+            <option value="reference_compatible_v07">Reference Layout (48 × 34 m · Live Compatible)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Fleet Size (1 – 250 AMRs)</label>
+          <div class="fleet-chips" id="fleetChips"></div>
+          <div id="geoAuditNote" class="kpi-sub" style="margin-top:6px;"></div>
+        </div>
+
+        <div class="field">
+          <label for="selDemand">Demand Regime (Paired Workload)</label>
+          <select id="selDemand">
+            <option value="saturated" selected>Continuously Saturated (Capacity Ceiling)</option>
+            <option value="peak">Peak Wave Demand (2.2× Surges)</option>
+            <option value="fixed">Fixed Steady Demand</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="selPolicy">Coordination Policy</label>
+          <select id="selPolicy">
+            <option value="balanced" selected>Balanced (Adaptive + Zero Overlap)</option>
+            <option value="strict">Strict (Reserved + Zero Safety Violation)</option>
+            <option value="free">Free (Uncoordinated Baseline)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="selDisruption">Disruption Stress Scenario</label>
+          <select id="selDisruption">
+            <option value="none" selected>None (Baseline Operations)</option>
+            <option value="aisle_blockage">Aisle Blockage (Central Trunk Closure)</option>
+            <option value="robot_breakdown">Robot Breakdown (10% Fleet Fault)</option>
+            <option value="station_outage">Station Outage (Inbound + Packing Down)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="inpSeed">Deterministic Seed (Live Runs)</label>
+          <input id="inpSeed" type="number" min="0" max="999999" value="101" />
+        </div>
+
+        <div class="btn-row" style="margin-top:10px;">
+          <button type="button" class="btn primary" id="btnRunLive" style="flex:1;">Run Live In-Browser Benchmark</button>
+        </div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button type="button" class="btn sm" id="btnViewPrecomputed" style="flex:1;">Show Precomputed Study</button>
+        </div>
+        <div id="liveProgressWrap" style="display:none;margin-top:8px;">
+          <div id="liveProgressText" class="kpi-sub">Running live simulation...</div>
+          <div class="progress-bar"><div class="progress-fill" id="liveProgressFill"></div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Threshold Findings (Selected Curve)</h2>
+        <div id="thresholdSummary" class="kpi-sub" style="font-size:12.5px;color:#cbd5e1;"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Export Scientific Data</h2>
+        <div class="btn-row">
+          <button type="button" class="btn success sm" id="btnExportCsv" style="flex:1;">Export CSV</button>
+          <button type="button" class="btn sm" id="btnExportJson" style="flex:1;">Export JSON</button>
+        </div>
+        <div class="kpi-sub" style="margin-top:7px;">Exports active dataset (precomputed summary or live browser run) with full provenance metadata.</div>
+      </section>
+    </aside>
+
+    <!-- Main Analytical & 3D Workspace -->
+    <div class="main-col">
+      <div id="infeasibleAlert" class="alert-box" style="display:none;"></div>
+
+      <!-- KPI Strip -->
+      <section class="kpi-grid" id="kpiStrip" aria-label="Key capacity metrics">
+        <div class="kpi accent">
+          <div class="kpi-label">Throughput</div>
+          <div class="kpi-value" id="kpiOph">--</div>
+          <div class="kpi-sub" id="kpiOphSub">Orders / hr</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Marginal Return</div>
+          <div class="kpi-value" id="kpiMarginal">--</div>
+          <div class="kpi-sub" id="kpiMarginalSub">Δ ord/hr per added AMR</div>
+        </div>
+        <div class="kpi ok">
+          <div class="kpi-label">Productive Util.</div>
+          <div class="kpi-value" id="kpiUtil">--</div>
+          <div class="kpi-sub" id="kpiUtilSub">Mutually exclusive</div>
+        </div>
+        <div class="kpi warn">
+          <div class="kpi-label">Aisle Congestion</div>
+          <div class="kpi-value" id="kpiAisle">--</div>
+          <div class="kpi-sub" id="kpiAisleSub">Station queue: --</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Deadlocks / Reroutes</div>
+          <div class="kpi-value" id="kpiDeadlocks">--</div>
+          <div class="kpi-sub" id="kpiDeadlocksSub">Recovery time: --</div>
+        </div>
+        <div class="kpi" id="kpiSafetyCard">
+          <div class="kpi-label">OBB Overlaps</div>
+          <div class="kpi-value" id="kpiOverlaps">--</div>
+          <div class="kpi-sub" id="kpiOverlapsSub">Safety viol.: --</div>
+        </div>
+      </section>
+
+      <!-- Live Instanced 3D Viewport -->
+      <section class="card panel-section" data-section="viewport">
+        <div class="viewport-hud">
+          <h2 class="card-title" style="margin:0;">
+            Live 3D Instanced Fleet Preview
+            <span id="rendererBadge" style="font-size:11px;font-weight:600;color:#38bdf8;margin-left:6px;"></span>
+          </h2>
+          <div class="btn-row">
+            <button type="button" class="btn sm" id="btnPlayPause">Pause</button>
+            <button type="button" class="btn sm" id="btnSpeed">Speed: 4×</button>
+            <button type="button" class="btn sm" id="btnCamOverview">Overview</button>
+            <button type="button" class="btn sm" id="btnCamTop">Top-Down</button>
+            <button type="button" class="btn sm" id="btnCamBottleneck">Bottleneck</button>
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:#cbd5e1;cursor:pointer;">
+              <input type="checkbox" id="chkHeatmap" checked /> 3D Heatmap
+            </label>
+          </div>
+        </div>
+        <div class="viewport-wrap" id="viewport3d"></div>
+        <div class="legend-inline">
+          <span><span class="v08-dot" style="background:#00d4ff"></span>Moving Productive</span>
+          <span><span class="v08-dot" style="background:#22c55e"></span>In Station Bay</span>
+          <span><span class="v08-dot" style="background:#f59e0b"></span>Station Queue</span>
+          <span><span class="v08-dot" style="background:#ef4444"></span>Aisle Congestion / Yield</span>
+          <span><span class="v08-dot" style="background:#a855f7"></span>Charging</span>
+          <span><span class="v08-dot" style="background:#ec4899"></span>Fault / Breakdown</span>
+          <span id="liveSimClock" style="margin-left:auto;color:#e2e8f0;font-weight:600;">Sim t = 0.0 s</span>
+        </div>
+      </section>
+
+      <!-- Interactive Capacity & Marginal Productivity Charts -->
+      <section class="charts-grid panel-section" data-section="charts">
+        <div class="card">
+          <h2 class="card-title">Fleet Capacity Curve (95% CI &amp; Policy Comparison)</h2>
+          <div id="chartCapacity"></div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Marginal Productivity (Δ Orders/hr per Added AMR)</h2>
+          <div id="chartMarginal"></div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Utilisation, Aisle Congestion &amp; Station Saturation</h2>
+          <div id="chartCongestion"></div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Station Bottleneck Breakdown &amp; 2D Spatial Heatmap</h2>
+          <div id="chartStations"></div>
+          <div id="chartHeatmap2d" style="margin-top:12px;"></div>
+        </div>
+      </section>
+
+      <!-- Policy & Disruption Comparison Tables -->
+      <section class="card panel-section" data-section="tables">
+        <h2 class="card-title">Fleet Sweep &amp; Policy Comparison Table</h2>
+        <div class="table-scroll" id="tableSweepWrap"></div>
+      </section>
+
+      <section class="card panel-section" data-section="tables">
+        <h2 class="card-title">Disruption Stress Test Impact (Paired Seeds vs Baseline)</h2>
+        <div class="table-scroll" id="tableDisruptionsWrap"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="v08-footer">
+    Simulacra Labs · Warehouse Twin v0.8 — Fleet Capacity &amp; Scalability Benchmark · Self-hosted Three.js 0.170.0 (MIT) · Zero external tracking or network calls.
+  </footer>
+
+  <script type="module" src="./v08-capacity-app.js"></script>
+</body>
+</html>

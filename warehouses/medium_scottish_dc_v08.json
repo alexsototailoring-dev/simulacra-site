@@ -1,0 +1,427 @@
+{
+  "schemaVersion": "simulacra.warehouse.v1",
+  "metadata": {
+    "projectId": "medium_scottish_dc_v08",
+    "shortLabel": "Medium Scottish DC (56 × 38 m)",
+    "name": "Scottish Central Belt Distribution Centre (Fictional Study — v0.7 Medium Layout)",
+    "sizeClass": "medium",
+    "floorAreaM2": 2128,
+    "isFictionalTemplate": true,
+    "disclaimer": "Fictional ~2,128 m² Scottish Central Belt multi-zone distribution centre (built on v0.7 Medium Multi-Zone geometry). Simulated results only — not an existing customer site.",
+    "defaultFixedRatePerHr": 420,
+    "defaultPeakBaseRatePerHr": 380,
+    "defaultPeakMultiplier": 2.2,
+    "recommendedGridPitchM": 2
+  },
+  "dimensions": {
+    "lengthM": 56,
+    "widthM": 38,
+    "wallHeightM": 6.2,
+    "defaultAisleWidthM": 4,
+    "gridSnapM": 0.5
+  },
+  "stationDefaults": {
+    "inbound": {
+      "slots": 2,
+      "serviceTimeSec": 14
+    },
+    "packing": {
+      "slots": 2,
+      "serviceTimeSec": 18
+    },
+    "outbound": {
+      "slots": 2,
+      "serviceTimeSec": 12
+    },
+    "charging": {
+      "slots": 2,
+      "serviceTimeSec": 0
+    }
+  },
+  "layout": {
+    "elements": [
+      {
+        "id": "rack_a1",
+        "type": "rack",
+        "label": "Fast-Pick A1",
+        "x": -14,
+        "z": -9,
+        "width": 2,
+        "depth": 8,
+        "rotationDeg": 0,
+        "levels": 3
+      },
+      {
+        "id": "rack_a2",
+        "type": "rack",
+        "label": "Fast-Pick A2",
+        "x": -8,
+        "z": -9,
+        "width": 2,
+        "depth": 8,
+        "rotationDeg": 0,
+        "levels": 3
+      },
+      {
+        "id": "rack_b1",
+        "type": "rack",
+        "label": "Reserve B1",
+        "x": 2,
+        "z": -9,
+        "width": 2,
+        "depth": 8,
+        "rotationDeg": 0,
+        "levels": 4
+      },
+      {
+        "id": "rack_b2",
+        "type": "rack",
+        "label": "Reserve B2",
+        "x": 8,
+        "z": -9,
+        "width": 2,
+        "depth": 8,
+        "rotationDeg": 0,
+        "levels": 4
+      },
+      {
+        "id": "rack_b3",
+        "type": "rack",
+        "label": "Reserve B3",
+        "x": 14,
+        "z": -9,
+        "width": 2,
+        "depth": 8,
+        "rotationDeg": 0,
+        "levels": 4
+      },
+      {
+        "id": "rack_c1",
+        "type": "rack",
+        "label": "Staging C1",
+        "x": -11,
+        "z": 4,
+        "width": 2,
+        "depth": 6,
+        "rotationDeg": 0,
+        "levels": 2
+      },
+      {
+        "id": "rack_c2",
+        "type": "rack",
+        "label": "Staging C2",
+        "x": 5,
+        "z": 4,
+        "width": 2,
+        "depth": 6,
+        "rotationDeg": 0,
+        "levels": 2
+      },
+      {
+        "id": "rack_c3",
+        "type": "rack",
+        "label": "Staging C3",
+        "x": 11,
+        "z": 4,
+        "width": 2,
+        "depth": 6,
+        "rotationDeg": 0,
+        "levels": 2
+      },
+      {
+        "id": "wall_01",
+        "type": "wall",
+        "label": "Zone Divider Wall",
+        "x": -3,
+        "z": -9,
+        "width": 0.6,
+        "depth": 7,
+        "rotationDeg": 0
+      },
+      {
+        "id": "col_01",
+        "type": "column",
+        "label": "Column C-W",
+        "x": -18.5,
+        "z": -1.5,
+        "width": 0.7,
+        "depth": 0.7,
+        "rotationDeg": 0
+      },
+      {
+        "id": "col_02",
+        "type": "column",
+        "label": "Column C-M",
+        "x": -3,
+        "z": 4,
+        "width": 0.7,
+        "depth": 0.7,
+        "rotationDeg": 0
+      },
+      {
+        "id": "col_03",
+        "type": "column",
+        "label": "Column C-E",
+        "x": 18.5,
+        "z": -1.5,
+        "width": 0.7,
+        "depth": 0.7,
+        "rotationDeg": 0
+      },
+      {
+        "id": "obs_01",
+        "type": "obstacle",
+        "label": "Weigh Scale",
+        "x": -18.5,
+        "z": 6,
+        "width": 2,
+        "depth": 2,
+        "rotationDeg": 0
+      },
+      {
+        "id": "rest_01",
+        "type": "restricted",
+        "label": "QA Lab (Restricted)",
+        "x": -3,
+        "z": -16.8,
+        "width": 7,
+        "depth": 2.2,
+        "rotationDeg": 0
+      },
+      {
+        "id": "rest_02",
+        "type": "restricted",
+        "label": "Forklift Bay (No AMR)",
+        "x": 18.5,
+        "z": 6.5,
+        "width": 3,
+        "depth": 4,
+        "rotationDeg": 0
+      },
+      {
+        "id": "lane_01",
+        "type": "one_way_lane",
+        "label": "Eastbound Spine",
+        "x": 0,
+        "z": -1.5,
+        "width": 24,
+        "depth": 2.6,
+        "rotationDeg": 0,
+        "direction": "east"
+      },
+      {
+        "id": "lane_02",
+        "type": "one_way_lane",
+        "label": "Westbound Return",
+        "x": 0,
+        "z": 10.5,
+        "width": 24,
+        "depth": 2.6,
+        "rotationDeg": 0,
+        "direction": "west"
+      },
+      {
+        "id": "IN_1",
+        "type": "inbound",
+        "label": "Inbound Dock 1",
+        "x": -25.5,
+        "z": -10.5,
+        "width": 3,
+        "depth": 3.4,
+        "rotationDeg": 0,
+        "slots": 2,
+        "serviceTimeSec": 14
+      },
+      {
+        "id": "IN_2",
+        "type": "inbound",
+        "label": "Inbound Dock 2",
+        "x": -25.5,
+        "z": -3.5,
+        "width": 3,
+        "depth": 3.4,
+        "rotationDeg": 0,
+        "slots": 2,
+        "serviceTimeSec": 14
+      },
+      {
+        "id": "IN_3",
+        "type": "inbound",
+        "label": "Inbound Dock 3",
+        "x": -25.5,
+        "z": 3.5,
+        "width": 3,
+        "depth": 3.4,
+        "rotationDeg": 0,
+        "slots": 2,
+        "serviceTimeSec": 14
+      },
+      {
+        "id": "OUT_1",
+        "type": "outbound",
+        "label": "Outbound Dock 1",
+        "x": 25.5,
+        "z": -10.5,
+        "width": 3,
+        "depth": 3.4,
+        "rotationDeg": 0,
+        "slots": 2,
+        "serviceTimeSec": 12
+      },
+      {
+        "id": "OUT_2",
+        "type": "outbound",
+        "label": "Outbound Dock 2",
+        "x": 25.5,
+        "z": -3.5,
+        "width": 3,
+        "depth": 3.4,
+        "rotationDeg": 0,
+        "slots": 2,
+        "serviceTimeSec": 12
+      },
+      {
+        "id": "OUT_3",
+        "type": "outbound",
+        "label": "Outbound Dock 3",
+        "x": 25.5,
+        "z": 3.5,
+        "width": 3,
+        "depth": 3.4,
+        "rotationDeg": 0,
+        "slots": 2,
+        "serviceTimeSec": 12
+      },
+      {
+        "id": "PK_1",
+        "type": "packing",
+        "label": "Packing Line 1",
+        "x": -10,
+        "z": 16.2,
+        "width": 3.8,
+        "depth": 2.6,
+        "rotationDeg": 0,
+        "slots": 2,
+        "serviceTimeSec": 18
+      },
+      {
+        "id": "PK_2",
+        "type": "packing",
+        "label": "Packing Line 2",
+        "x": -3,
+        "z": 16.2,
+        "width": 3.8,
+        "depth": 2.6,
+        "rotationDeg": 0,
+        "slots": 2,
+        "serviceTimeSec": 18
+      },
+      {
+        "id": "PK_3",
+        "type": "packing",
+        "label": "Packing Line 3",
+        "x": 4,
+        "z": 16.2,
+        "width": 3.8,
+        "depth": 2.6,
+        "rotationDeg": 0,
+        "slots": 2,
+        "serviceTimeSec": 18
+      },
+      {
+        "id": "PK_4",
+        "type": "packing",
+        "label": "QC & Pack Line 4",
+        "x": 11,
+        "z": 16.2,
+        "width": 3.8,
+        "depth": 2.6,
+        "rotationDeg": 0,
+        "slots": 2,
+        "serviceTimeSec": 18
+      },
+      {
+        "id": "CH_1",
+        "type": "charging",
+        "label": "Charger Bank 1",
+        "x": -25,
+        "z": 16.5,
+        "width": 1.8,
+        "depth": 1.6,
+        "rotationDeg": 0,
+        "slots": 2
+      },
+      {
+        "id": "CH_2",
+        "type": "charging",
+        "label": "Charger Bank 2",
+        "x": -22.2,
+        "z": 16.5,
+        "width": 1.8,
+        "depth": 1.6,
+        "rotationDeg": 0,
+        "slots": 2
+      },
+      {
+        "id": "CH_3",
+        "type": "charging",
+        "label": "Charger Bank 3",
+        "x": -19.4,
+        "z": 16.5,
+        "width": 1.8,
+        "depth": 1.6,
+        "rotationDeg": 0,
+        "slots": 2
+      },
+      {
+        "id": "CH_4",
+        "type": "charging",
+        "label": "Charger Bank 4",
+        "x": -16.6,
+        "z": 16.5,
+        "width": 1.8,
+        "depth": 1.6,
+        "rotationDeg": 0,
+        "slots": 2
+      },
+      {
+        "id": "CH_5",
+        "type": "charging",
+        "label": "Charger Bank 5",
+        "x": -13.8,
+        "z": 16.5,
+        "width": 1.8,
+        "depth": 1.6,
+        "rotationDeg": 0,
+        "slots": 2
+      }
+    ]
+  },
+  "fleet": {
+    "profileId": "generic_standard_amr",
+    "profileLabel": "Generic Standard Warehouse AMR (Estimated)",
+    "profileClassification": "generic_estimated_profile",
+    "profileDisclaimer": "Generic estimated engineering profile (0.92 x 1.18 m, 2.85 m/s max) — not a validated commercial manufacturer model.",
+    "chassis": {
+      "widthM": 0.92,
+      "lengthM": 1.18,
+      "heightM": 0.5
+    },
+    "dynamics": {
+      "maxVelocityMs": 2.85,
+      "maxAccelMs2": 2.4,
+      "maxDecelMs2": 3.6
+    },
+    "payloadCapacityKg": 300,
+    "battery": {
+      "capacityWh": 1200,
+      "drainBaseW": 90,
+      "drainMoveCoeff": 0.16,
+      "chargeRateW": 480,
+      "lowBatteryPct": 24,
+      "targetChargePct": 88
+    },
+    "safetyClearanceM": 0.35,
+    "robotCount": 15
+  }
+}

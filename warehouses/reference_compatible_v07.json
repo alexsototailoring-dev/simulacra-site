@@ -1,0 +1,244 @@
+{
+  "schemaVersion": "simulacra.warehouse.v1",
+  "metadata": {
+    "projectId": "reference_compatible_v07",
+    "shortLabel": "Reference Layout (48 × 34 m)",
+    "name": "Simulacra Reference Warehouse (48 × 34 m Compatible Layout)",
+    "sizeClass": "reference",
+    "floorAreaM2": 1632,
+    "isFictionalTemplate": true,
+    "disclaimer": "Compatible 48 × 34 m Simulacra reference geometry evaluated with the v0.8 scalable station-capacity engine. Preserves frozen v0.3.2/v0.7 baselines separately.",
+    "defaultFixedRatePerHr": 320,
+    "defaultPeakBaseRatePerHr": 290,
+    "defaultPeakMultiplier": 2.2,
+    "recommendedGridPitchM": 2
+  },
+  "dimensions": {
+    "lengthM": 48,
+    "widthM": 34,
+    "wallHeightM": 5.6,
+    "defaultAisleWidthM": 4.35,
+    "gridSnapM": 0.5
+  },
+  "stationDefaults": {
+    "inbound": {
+      "slots": 2,
+      "serviceTimeSec": 13
+    },
+    "packing": {
+      "slots": 2,
+      "serviceTimeSec": 17
+    },
+    "outbound": {
+      "slots": 2,
+      "serviceTimeSec": 11
+    },
+    "charging": {
+      "slots": 2,
+      "serviceTimeSec": 0
+    }
+  },
+  "layout": {
+    "elements": [
+      {
+        "id": "rack_r1",
+        "type": "rack",
+        "label": "Rack Row 1",
+        "x": -11,
+        "z": -6,
+        "width": 2.1,
+        "depth": 9,
+        "rotationDeg": 0,
+        "levels": 3
+      },
+      {
+        "id": "rack_r2",
+        "type": "rack",
+        "label": "Rack Row 2",
+        "x": -3.5,
+        "z": -6,
+        "width": 2.1,
+        "depth": 9,
+        "rotationDeg": 0,
+        "levels": 3
+      },
+      {
+        "id": "rack_r3",
+        "type": "rack",
+        "label": "Rack Row 3",
+        "x": 4,
+        "z": -6,
+        "width": 2.1,
+        "depth": 9,
+        "rotationDeg": 0,
+        "levels": 3
+      },
+      {
+        "id": "rack_r4",
+        "type": "rack",
+        "label": "Rack Row 4",
+        "x": 11.5,
+        "z": -6,
+        "width": 2.1,
+        "depth": 9,
+        "rotationDeg": 0,
+        "levels": 3
+      },
+      {
+        "id": "rack_r5",
+        "type": "rack",
+        "label": "Cross-Dock Rack",
+        "x": 0,
+        "z": 5.5,
+        "width": 14,
+        "depth": 2,
+        "rotationDeg": 0,
+        "levels": 2
+      },
+      {
+        "id": "IN_1",
+        "type": "inbound",
+        "label": "Inbound A",
+        "x": -21.5,
+        "z": -7.5,
+        "width": 2.8,
+        "depth": 3.4,
+        "rotationDeg": 0,
+        "slots": 2,
+        "serviceTimeSec": 13
+      },
+      {
+        "id": "IN_2",
+        "type": "inbound",
+        "label": "Inbound B",
+        "x": -21.5,
+        "z": 2.5,
+        "width": 2.8,
+        "depth": 3.4,
+        "rotationDeg": 0,
+        "slots": 2,
+        "serviceTimeSec": 13
+      },
+      {
+        "id": "OUT_1",
+        "type": "outbound",
+        "label": "Outbound A",
+        "x": 21.5,
+        "z": -7.5,
+        "width": 2.8,
+        "depth": 3.4,
+        "rotationDeg": 0,
+        "slots": 2,
+        "serviceTimeSec": 11
+      },
+      {
+        "id": "OUT_2",
+        "type": "outbound",
+        "label": "Outbound B",
+        "x": 21.5,
+        "z": 2.5,
+        "width": 2.8,
+        "depth": 3.4,
+        "rotationDeg": 0,
+        "slots": 2,
+        "serviceTimeSec": 11
+      },
+      {
+        "id": "PK_1",
+        "type": "packing",
+        "label": "Packing A",
+        "x": -7,
+        "z": 14.2,
+        "width": 3.6,
+        "depth": 2.4,
+        "rotationDeg": 0,
+        "slots": 2,
+        "serviceTimeSec": 17
+      },
+      {
+        "id": "PK_2",
+        "type": "packing",
+        "label": "Packing B",
+        "x": 2,
+        "z": 14.2,
+        "width": 3.6,
+        "depth": 2.4,
+        "rotationDeg": 0,
+        "slots": 2,
+        "serviceTimeSec": 17
+      },
+      {
+        "id": "PK_3",
+        "type": "packing",
+        "label": "Packing C",
+        "x": 11,
+        "z": 14.2,
+        "width": 3.6,
+        "depth": 2.4,
+        "rotationDeg": 0,
+        "slots": 2,
+        "serviceTimeSec": 17
+      },
+      {
+        "id": "CH_1",
+        "type": "charging",
+        "label": "Charge Bay 1",
+        "x": -20,
+        "z": 14.5,
+        "width": 1.8,
+        "depth": 1.6,
+        "rotationDeg": 0,
+        "slots": 2
+      },
+      {
+        "id": "CH_2",
+        "type": "charging",
+        "label": "Charge Bay 2",
+        "x": -16.5,
+        "z": 14.5,
+        "width": 1.8,
+        "depth": 1.6,
+        "rotationDeg": 0,
+        "slots": 2
+      },
+      {
+        "id": "CH_3",
+        "type": "charging",
+        "label": "Charge Bay 3",
+        "x": -13,
+        "z": 14.5,
+        "width": 1.8,
+        "depth": 1.6,
+        "rotationDeg": 0,
+        "slots": 2
+      }
+    ]
+  },
+  "fleet": {
+    "profileId": "generic_standard_amr",
+    "profileLabel": "Generic Standard Warehouse AMR (Estimated)",
+    "profileClassification": "generic_estimated_profile",
+    "profileDisclaimer": "Generic estimated engineering profile (0.92 x 1.18 m, 2.85 m/s max) — not a validated commercial manufacturer model.",
+    "chassis": {
+      "widthM": 0.92,
+      "lengthM": 1.18,
+      "heightM": 0.5
+    },
+    "dynamics": {
+      "maxVelocityMs": 2.85,
+      "maxAccelMs2": 2.4,
+      "maxDecelMs2": 3.6
+    },
+    "payloadCapacityKg": 300,
+    "battery": {
+      "capacityWh": 1200,
+      "drainBaseW": 90,
+      "drainMoveCoeff": 0.16,
+      "chargeRateW": 480,
+      "lowBatteryPct": 24,
+      "targetChargePct": 88
+    },
+    "safetyClearanceM": 0.35,
+    "robotCount": 15
+  }
+}
