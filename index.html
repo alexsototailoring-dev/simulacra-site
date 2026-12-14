@@ -1,195 +1,92 @@
- <!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simulacra Labs</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulacra Labs | Warehouse robotics simulation</title>
+<meta name="description" content="Compare robot fleet sizes, test warehouse traffic policies and explore congestion in Simulacra Labs’ interactive Fleet Capacity Lab.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 77% 16%,#102746,transparent 43%),#070c17;color:#f3f7ff;font:16px/1.55 Arial,sans-serif;--cyan:#63e7fa;--line:#26364e;--muted:#b2c1d7}
+header,main,footer{width:min(1180px,91%);margin:auto}header,footer,nav,.actions,.top,.stats{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}header{padding:26px 0;border-bottom:1px solid var(--line)}header img{display:block;width:206px}a{color:inherit;text-decoration:none}nav,footer{font-size:14px;color:#c2d1e4}nav{gap:26px}a:hover,nav a:first-child,.accent{color:var(--cyan)}a:focus-visible,button:focus-visible{outline:3px solid white;outline-offset:4px}
+.hero,.explore,.partner{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:clamp(50px,7vw,104px) 0}
+small,.tag{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.11em;color:var(--cyan);text-transform:uppercase}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.06;letter-spacing:-.045em;text-wrap:balance}h1{font-size:clamp(46px,5.3vw,76px);margin:20px 0 24px}h2{font-size:clamp(32px,3.3vw,48px);margin:14px 0}p{color:var(--muted);max-width:58ch}.intro{font-size:19px}.actions{justify-content:flex-start;margin-top:30px;gap:14px}.btn{padding:14px 20px;border-radius:9px;border:1px solid #435774;font-size:15px;font-weight:bold}.primary{background:var(--cyan);border-color:transparent;color:#041623}.primary:hover{color:#041623;background:#bcf7ff}
+figure{background:linear-gradient(145deg,#132743,#0a1426);border:1px solid #314864;border-radius:20px;padding:clamp(16px,2.2vw,32px);box-shadow:0 26px 65px #0004;min-width:0}.top{gap:8px}.top b{font-size:19px}.stats{margin:22px 0 12px;gap:10px;justify-content:flex-start;column-gap:12%}.stats strong{display:block;font-size:clamp(26px,2.6vw,38px);line-height:1.2;letter-spacing:-.035em}.stats span,figcaption,.axis{color:var(--muted);font-size:13px}.plot{display:flex;gap:3%;height:165px;background:repeating-linear-gradient(to top,#314662 0 1px,transparent 1px 25%);margin-bottom:32px}
+button{cursor:pointer;background:none;color:#bacce6;border:0;position:relative;flex:1;padding:0;min-width:0;font:inherit}button i{position:absolute;bottom:0;left:12%;width:76%;height:var(--bar);border-radius:5px 5px 0 0;background:linear-gradient(#779bff,#3958ac)}button span{position:absolute;top:100%;left:0;width:100%;padding-top:4px;font-size:14px}button[aria-pressed=true],button:hover{color:var(--cyan);font-weight:bold}button[aria-pressed=true] i,button:hover i{background:linear-gradient(#79f6ff,#159ebc)}.axis{text-align:center}figcaption{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.explore,.partner,footer{border-top:1px solid var(--line)}.explore,.partner{padding:56px 0}.movie{display:block;width:100%;border-radius:14px;background:#0c182a;max-height:340px}.partner{grid-template-columns:2fr 1fr}.partner .btn{justify-self:end}footer{padding:28px 0 40px}
+@media(max-width:900px){.hero,.explore,.partner{grid-template-columns:1fr;gap:32px;padding:40px 0}.partner .btn{justify-self:start}header{padding:20px 0}nav{gap:12px 18px}h1{max-width:16ch}figure{width:100%}.intro{font-size:17px}}
+@media(max-width:520px){h1{font-size:42px}nav{font-size:13px;gap:10px 14px}.actions .btn{text-align:center;width:100%}.plot{height:130px}.stats{column-gap:8%}header img{width:180px}}
+.updates{padding:52px 0;border-top:1px solid var(--line);scroll-margin-top:16px}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:30px}
+.items article{border-top:2px solid #395375;padding-top:18px}
+.items h3{font-size:22px;letter-spacing:-.025em;margin-bottom:12px}
+.items small{display:block;margin-bottom:12px}
+.movie{aspect-ratio:16/9;max-height:none}
+@media(max-width:820px){.items{grid-template-columns:1fr}}
+</style>
 </head>
-
 <body>
-
-<nav>
-  <div class="nav-logo">
-    <a href="index.html">
-      <img src="IMG_0640.png" alt="Simulacra" class="nav-logo-image">
-    </a>
-  </div>
-
-  <div class="nav-links">
-    <a href="index.html">Home</a>
-    <a href="warehouse.html">Warehouse Mode</a>
-    <a href="twin.html">3D Twin</a>
-    <a href="contact.html">Contact</a>
-  </div>
-</nav>
-
-<main class="page">
-
-  <h1>Train before deployment.</h1>
-
-  <p class="hero-text">
-    The simulation and validation layer for intelligent systems.
-  </p>
-
-  <p class="sub-text">
-    Test robot coordination and autonomous behaviour in simulation
-    before they reach the real world.
-  </p>
-
-  <section class="preview-card">
-
-    <h2>Simulacra Warehouse Twin</h2>
-
-    <p>
-      Explore our interactive 3D warehouse simulation, featuring
-      autonomous robot fleets, traffic coordination, fault recovery,
-      live telemetry and deterministic benchmarking.
-    </p>
-
-    <p>Public standalone simulation — v0.6.1</p>
-
-    <video class="preview-video" autoplay muted loop playsinline>
-      <source src="video-output-55FD80CF-72DE-42FF-8158-6410062C8793-1.mov" type="video/quicktime">
-      Your browser does not support the video tag.
-    </video>
-
-    <a href="twin.html" class="button primary">
-      Launch 3D Twin
-    </a>
-
-    <p>
-      <a href="warehouse.html">Explore Warehouse Mode</a>
-    </p>
-
-  </section>
-
-  <section class="about-card">
-
-    <h2>Who We Are</h2>
-
-    <p>
-      Simulacra Labs is developing simulation environments where
-      autonomous systems can be trained, tested and evaluated
-      before deployment.
-    </p>
-
-    <p>
-      Based in Edinburgh, Scotland, our vision is to become
-      the training, coordination and validation layer for
-      intelligent systems.
-    </p>
-
-  </section>
-
-  <section class="about-card">
-
-    <h2>How It Works</h2>
-
-    <p>
-      Autonomous systems are difficult to test in the real world.
-    </p>
-
-    <p>
-      Changing a warehouse layout, adding robots, or modifying routing behaviour
-      can be expensive, disruptive, and difficult to measure accurately.
-    </p>
-
-    <p>
-      Simulacra creates simulation environments where these scenarios can be tested
-      before deployment.
-    </p>
-
-    <p>
-      By modelling agents, tasks, constraints and operating environments in software,
-      organisations can evaluate performance, congestion, coordination and system
-      behaviour without impacting real operations.
-    </p>
-
-    <p>
-      Simulation environments can be developed for research,
-      experimentation or specific business requirements.
-    </p>
-
-  </section>
-
-  <section class="future-section">
-
-    <h2>How We Do It</h2>
-
-    <div class="future-card">
-      <span>Simulation</span>
-      <span>Create environments that replicate operational conditions and system interactions.</span>
-    </div>
-
-    <div class="future-card">
-      <span>Analysis</span>
-      <span>Evaluate congestion, coordination, efficiency and performance under different scenarios.</span>
-    </div>
-
-    <div class="future-card">
-      <span>Validation</span>
-      <span>Use reproducible simulation experiments to support deployment decisions.</span>
-    </div>
-
-  </section>
-
-  <section class="future-section">
-
-    <h2>Our Development Roadmap</h2>
-
-    <div class="future-card">
-      <span>3D Warehouse Twin</span>
-      <span>Live — v0.6.1</span>
-    </div>
-
-    <div class="future-card">
-      <span>Multi-Robot Fleet Coordination</span>
-      <span>Simulation prototype available</span>
-    </div>
-
-    <div class="future-card">
-      <span>Customisable Warehouse Digital Twins</span>
-      <span>In development — v0.7</span>
-    </div>
-
-    <div class="future-card">
-      <span>Physical Robot Validation</span>
-      <span>Planned research and development</span>
-    </div>
-
-  </section>
-
-  <section class="contact-cta">
-
-    <h2>Let's Discuss Your Simulation Project</h2>
-
-    <p>
-      We are seeking industrial pilot partners, warehouse operators
-      and academic collaborators to explore robotics simulation
-      and automation validation.
-    </p>
-
-    <a href="contact.html" class="button primary">
-      Contact Us
-    </a>
-
-  </section>
-
+<header><a href="index.html"><img src="IMG_0640.png" alt="Simulacra Labs home"></a>
+<nav aria-label="Main"><a href="capacity-lab.html">Fleet Capacity Lab</a><a href="warehouse.html">Warehouse Mode</a><a href="twin.html">3D Twin</a><a href="#release">Release notes</a><a href="#next">Coming next</a><a href="contact.html">Contact</a></nav></header>
+<main>
+<section class="hero">
+<div><small>Warehouse Twin &nbsp; / &nbsp; v0.8</small>
+<h1>When do more robots <span class="accent">slow you down?</span></h1>
+<p class="intro">Test fleets of up to 250 mobile robots in a simulated warehouse. Compare routing strategies and see where traffic starts to cost you orders.</p>
+<div class="actions"><a class="btn primary" href="capacity-lab.html">Open Fleet Capacity Lab ↗</a><a class="btn" href="twin.html">Launch 3D Twin</a></div></div>
+<figure aria-label="Simulated order throughput by fleet size">
+<div class="top"><b id="fleet">25 robots</b><small>Simulation results</small></div>
+<div class="stats" aria-live="polite" aria-atomic="true"><div><strong class="accent" id="orders">474.1</strong><span>Orders per hour</span></div><div><strong id="traffic">11.9%</strong><span>Aisle congestion</span></div></div>
+<div class="plot" role="group" aria-label="Select a fleet size to compare mean orders per hour">
+<button type="button" aria-pressed="false" data-orders="150.4" data-traffic="1.9" style="--bar:30.080000000000002%" aria-label="5 robots, 150.4 orders per hour, 1.9% aisle congestion"><i></i><span>5</span></button>
+<button type="button" aria-pressed="false" data-orders="289.4" data-traffic="4.3" style="--bar:57.879999999999995%" aria-label="10 robots, 289.4 orders per hour, 4.3% aisle congestion"><i></i><span>10</span></button>
+<button type="button" aria-pressed="false" data-orders="393.8" data-traffic="7.0" style="--bar:78.76%" aria-label="15 robots, 393.8 orders per hour, 7.0% aisle congestion"><i></i><span>15</span></button>
+<button type="button" aria-pressed="true" data-orders="474.1" data-traffic="11.9" style="--bar:94.82000000000001%" aria-label="25 robots, 474.1 orders per hour, 11.9% aisle congestion"><i></i><span>25</span></button>
+<button type="button" aria-pressed="false" data-orders="289.0" data-traffic="24.9" style="--bar:57.8%" aria-label="35 robots, 289.0 orders per hour, 24.9% aisle congestion"><i></i><span>35</span></button>
+<button type="button" aria-pressed="false" data-orders="126.2" data-traffic="46.3" style="--bar:25.240000000000002%" aria-label="50 robots, 126.2 orders per hour, 46.3% aisle congestion"><i></i><span>50</span></button>
+</div>
+<div class="axis">Fleet size · Select a bar to compare</div>
+<figcaption>In this fictional distribution centre, increasing the fleet from 25 to 35 robots cut average throughput by 39%. These results use the Balanced policy under continuous demand, with no disruptions. Each bar averages 5 or 10 trials.</figcaption>
+</figure>
+</section>
+<section class="explore" id="demo">
+<div><small>Fleet Capacity Lab &nbsp; / &nbsp; 39-second demo</small>
+<h2>What changes when the fleet triples?</h2>
+<p>Watch the same simulated warehouse go from 25 to 75 robots. Follow the queues as they form, then use the heatmap to see where traffic builds up.</p>
+<div class="actions"><a class="btn" href="capacity-lab.html">Try the experiment ↗</a></div></div>
+<video class="movie" controls playsinline preload="metadata" poster="fleet-capacity-v08.jpg" aria-label="Fleet Capacity Lab demo with on-screen captions" src="fleet-capacity-v08.mp4"></video>
+<a hidden id="download" href="fleet-capacity-v08.mp4">Open the demo video ↗</a>
+</section>
+<section id="release" class="updates">
+<small>Release notes &nbsp; / &nbsp; 14 December 2026</small>
+<h2>What’s new in v0.8</h2>
+<div class="items">
+<article><h3>Compare fleet sizes</h3><p>Test up to 250 robots across three fictional warehouses. Compare Free, Balanced and Strict coordination policies to see when adding robots reduces output.</p></article>
+<article><h3>Find the bottleneck</h3><p>Use the 3D preview and congestion heatmaps to locate queues. Test a blocked aisle, a robot breakdown or a station outage.</p></article>
+<article><h3>Check the numbers</h3><p>Explore 1,770 completed simulation trials with 95% confidence intervals. Another 45 configurations lacked space for the starting fleet. Run a benchmark or export CSV and JSON data.</p></article>
+</div>
+<div class="actions"><a class="accent" href="twin.html">Open the original 3D Twin v0.6.1 →</a><a href="warehouse.html">Explore Warehouse Mode →</a></div>
+</section>
+<section id="next" class="updates">
+<small>Development roadmap</small><h2>Coming next</h2>
+<div class="items">
+<article><small>In development</small><h3>Custom warehouse layouts</h3><p>Adapt aisle widths, shelf positions and workstations to explore how a proposed layout affects traffic.</p></article>
+<article><small>Prototype</small><h3>Data centre inspections</h3><p>Compare inspection routes when a corridor closes and check which stops a robot can still reach on time.</p></article>
+<article><small>Seeking pilot partners</small><h3>Physical robot trials</h3><p>Measure travel times on a real indoor course and compare them with predictions from the same layout in simulation.</p></article>
+</div></section>
+<section class="partner"><div><small>Simulacra Labs &nbsp; / &nbsp; Edinburgh, Scotland</small><h2>Plan a pilot with us.</h2><p>If you run a warehouse or work in a robotics lab, tell us about a route, bottleneck or fleet decision you’d like to test.</p></div><a class="btn primary" href="contact.html">Discuss a pilot →</a></section>
 </main>
-
-<footer>
-
-  <p>© 2026 Simulacra Labs</p>
-
-  <div class="footer-links">
-    <a href="index.html">Home</a>
-    <a href="warehouse.html">Warehouse Mode</a>
-    <a href="twin.html">3D Twin</a>
-    <a href="contact.html">Contact</a>
-  </div>
-
-</footer>
-
-</body>
-</html>
+<footer><span>© 2026 Simulacra Labs</span><nav aria-label="Footer"><a href="capacity-lab.html">Fleet Capacity Lab</a><a href="warehouse.html">Warehouse Mode</a><a href="twin.html">3D Twin</a><a href="#release">Release notes</a><a href="#next">Coming next</a><a href="contact.html">Contact</a></nav></footer>
+<script>
+const bars=document.querySelectorAll('.plot button');
+for(const bar of bars)bar.addEventListener('click',()=>{
+ for(const other of bars)other.setAttribute('aria-pressed',String(other===bar));
+ document.getElementById('fleet').textContent=bar.textContent+' robots';
+ document.getElementById('orders').textContent=bar.dataset.orders;
+ document.getElementById('traffic').textContent=bar.dataset.traffic+'%';
+});
+const movie=document.querySelector('video');
+movie.addEventListener('error',()=>{movie.hidden=true;movie.style.display='none';document.getElementById('download').hidden=false});
+if(movie.error)movie.dispatchEvent(new Event('error'));
+</script>
+</body></html>
